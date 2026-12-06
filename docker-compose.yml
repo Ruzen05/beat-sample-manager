@@ -1,0 +1,18 @@
+services:
+  beat-manager:
+    build: .
+    container_name: beat-sample-manager
+    ports:
+      - "8000:8000"
+    environment:
+      BEAT_MANAGER_HOST: "0.0.0.0"
+      BEAT_MANAGER_PORT: "8000"
+      BEAT_MANAGER_DB_PATH: "/data/beat_library.db"
+      BEAT_MANAGER_LIBRARY_ROOT: "/samples"
+    volumes:
+      - beat_data:/data
+      - ./samples:/samples:ro
+    restart: unless-stopped
+
+volumes:
+  beat_data:
